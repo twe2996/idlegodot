@@ -1,0 +1,108 @@
+[gd_scene load_steps=6 format=3 uid="uid://7t6dswsrp5pv"]
+
+[ext_resource type="Script" uid="uid://w51sw4h8eq4t" path="res://master.gd" id="1_rnpve"]
+[ext_resource type="Texture2D" uid="uid://xua6yrmncohn" path="res://pixil-frame-0.png" id="2_p20re"]
+[ext_resource type="PackedScene" uid="uid://rrcjmt84ii3q" path="res://prefabs/Instancer.tscn" id="3_m2sqd"]
+
+[sub_resource type="GDScript" id="GDScript_ho7oe"]
+script/source = "extends ProgressBar
+
+var constantincrement:float:
+	set = set_constantincrement,
+	get = get_constantincrement
+@export var lblincrement:Label
+# Called when the node enters the scene tree for the first time.
+func set_constantincrement(val:float):
+	constantincrement = val
+	pass
+func get_constantincrement():
+	return constantincrement
+	pass
+func _init() -> void:
+	constantincrement =1;
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	value += constantincrement*delta
+	pass
+"
+
+[sub_resource type="GDScript" id="GDScript_m2sqd"]
+script/source = "extends Label
+
+var parent
+# Called when the node enters the scene tree for the first time.
+
+func _ready() -> void:
+	parent = get_parent() as ProgressBar
+	text = str(parent.value) +\"/\"+str(parent.max_value)
+	parent.connect(\"value_changed\",actualizetext)
+	pass # Replace with function body.
+func actualizetext(value:float):
+	text = str(parent.value)+\"/\"+str(parent.max_value)
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[node name="Node2D" type="Node2D" node_paths=PackedStringArray("progressbar")]
+script = ExtResource("1_rnpve")
+progressbar = NodePath("CanvasLayer/Panel/ProgressBar")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer"]
+offset_right = 360.0
+offset_bottom = 288.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Panel" type="Panel" parent="CanvasLayer"]
+offset_right = 360.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Panel"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = ExtResource("2_p20re")
+
+[node name="ProgressBar" type="ProgressBar" parent="CanvasLayer/Panel" node_paths=PackedStringArray("lblincrement")]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 8.0
+offset_right = 280.0
+offset_bottom = 35.0
+show_percentage = false
+script = SubResource("GDScript_ho7oe")
+lblincrement = NodePath("../incrementlabel")
+
+[node name="ProgressBarLabel" type="Label" parent="CanvasLayer/Panel/ProgressBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+script = SubResource("GDScript_m2sqd")
+
+[node name="incrementlabel" type="Label" parent="CanvasLayer/Panel"]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -72.0
+grow_horizontal = 0
+grow_vertical = 2
+horizontal_alignment = 1
+
+[node name="Instancer" parent="." node_paths=PackedStringArray("parent") instance=ExtResource("3_m2sqd")]
+pathname = "\"res://prefabs/unitdescription.tscn\""
+parent = NodePath("../CanvasLayer/VBoxContainer")

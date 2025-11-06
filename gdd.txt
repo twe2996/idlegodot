@@ -1,0 +1,14 @@
+plan del dia
+
+lista de personajes un cuadro pequeño para el avatar de personaje
+no usar sliders, si hay demasiadas unidades compactarlos en una grilla
+a un cuadro con solo su avatar con 3 progress bar juntos y pequeños 
+(indicando energia,dinero,felicidad)
+
+icono-progressbar-incrementconstant
+
+problemas:
+-cuando se importa una imagen pixel art(16x16)
+-cuando pongo un panel dentro de gridcontainer se borra el fondo y achica el tamaño,
+funcionara como un vboxcontainer?
+-

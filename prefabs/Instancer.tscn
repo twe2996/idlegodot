@@ -1,0 +1,24 @@
+[gd_scene load_steps=2 format=3 uid="uid://rrcjmt84ii3q"]
+
+[sub_resource type="GDScript" id="GDScript_ch1m2"]
+script/source = "extends Node
+@export var pathname = \"\"
+@export var parent:Node
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+func instanciarpref():
+	var unitdescriptionpanel_pack = load(pathname)
+	if unitdescriptionpanel_pack:
+		var unitdescriptionpanel_instance = unitdescriptionpanel_pack.instantiate()
+		add_child(unitdescriptionpanel_instance)
+	else:
+		print(\"error\")
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[node name="Instancer" type="Node"]
+script = SubResource("GDScript_ch1m2")
